@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05070a">
+<title>Youssef Rady | Developer in training</title>
+<meta name="description" content="Youssef Rady, first-year Computers and AI student at Beni Suef University. Software developer in training.">
+<style>
+:root{--bg:#05070a;--ink:#eef2f0;--dim:#7d8a86;--line:rgba(238,242,240,.16);--g:#39ff88;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Inter,"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Arabic",Tahoma,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 70% 45%,transparent 0,rgba(5,7,10,.55) 70%,rgba(5,7,10,.95) 100%)}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:22px;padding:16px clamp(16px,4vw,44px);font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(#05070aee,#05070a00)}
+nav .logo{font:800 15px var(--sans);letter-spacing:.04em;color:var(--ink);text-decoration:none;display:flex;gap:8px;align-items:center}
+nav .logo i{width:9px;height:9px;background:var(--g);display:inline-block;box-shadow:0 0 12px var(--g)}
+nav .links{display:flex;gap:22px;margin-inline-start:auto}
+nav a{color:var(--dim);text-decoration:none;transition:color .2s}
+nav a:hover{color:var(--ink)}
+nav button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);padding:7px 11px;cursor:pointer;letter-spacing:.14em}
+nav .cta{background:var(--g);color:#031008;padding:8px 14px;font-weight:800}
+nav .cta:hover{color:#031008;box-shadow:0 0 18px rgba(57,255,136,.6)}
+.hud{position:fixed;inset-inline-end:clamp(12px,2vw,28px);top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:10px;align-items:flex-end;font:600 10px var(--mono);letter-spacing:.16em;color:var(--dim);direction:ltr}
+.hud .lab{color:var(--g);margin-bottom:8px;text-align:right}
+.hud b{display:block;height:1px;width:14px;background:var(--dim);transition:.35s}
+.hud b.on{width:34px;background:var(--g);box-shadow:0 0 8px var(--g)}
+.scene{position:relative;z-index:5}
+.pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:72px clamp(18px,6vw,92px) 36px}
+.s-hero{height:150vh}.s-about{height:230vh}.s-lab{height:290vh}.s-skills{height:240vh}.s-journey{height:260vh}.s-pass{height:230vh}.s-contact{height:auto;min-height:100vh}
+.col{max-width:620px;width:100%}
+.kick{font:600 11px var(--mono);letter-spacing:.2em;color:var(--g);margin-bottom:min(22px,2.4vh);text-transform:uppercase;display:flex;gap:12px;align-items:center}
+.kick:before{content:"";width:26px;height:1px;background:var(--g)}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(36px,min(7vw,12.5vh),104px);text-transform:uppercase;font-stretch:expanded}
+h1 .o{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+h1 .g{color:var(--g)}
+h2{font-size:clamp(30px,min(5vw,9.2vh),72px)}
+.lead{color:#aab6b1;font-size:clamp(14px,min(1.4vw,2.4vh),18px);line-height:1.55;margin-top:min(22px,2.6vh);max-width:520px}
+.hero-meta{margin-top:min(30px,3.4vh);display:flex;gap:26px;flex-wrap:wrap;font:600 11px var(--mono);letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.hero-meta span:before{content:"+ ";color:var(--g)}
+.scroll{position:absolute;bottom:26px;left:clamp(18px,6vw,92px);font:600 10px var(--mono);letter-spacing:.2em;color:var(--dim);display:flex;gap:10px;align-items:center}
+.scroll:after{content:"";width:1px;height:34px;background:linear-gradient(var(--g),transparent);animation:dr 1.8s infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}60%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);transform-origin:bottom;opacity:0}}
+.items{margin-top:min(30px,3.4vh);display:grid;gap:0;border-top:1px solid var(--line)}
+.it{padding:min(16px,1.9vh) 0;border-bottom:1px solid var(--line);opacity:.28;transition:opacity .5s,transform .5s;transform:translateX(0)}
+.it.on{opacity:1}
+.it .n{font:600 10px var(--mono);letter-spacing:.2em;color:var(--g);margin-bottom:8px}
+.it h3{font-size:clamp(17px,1.7vw,22px);font-weight:700;letter-spacing:-.01em}
+.it p{color:#9aa7a2;font-size:14px;line-height:1.55;margin-top:0;max-height:0;overflow:hidden;opacity:0;transition:max-height .6s,opacity .6s,margin .6s}
+.it.on p{max-height:120px;opacity:1;margin-top:8px}
+.it .bar{height:1px;background:var(--line);margin-top:14px;position:relative;overflow:hidden}
+.it .bar i{position:absolute;inset:0;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+[dir=rtl] .it .bar i{transform-origin:right}
+.it.on .bar i{transform:scaleX(1)}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.fade.on{opacity:1;transform:none}
+.diag{position:absolute;inset-inline-end:clamp(40px,9vw,160px);top:50%;transform:translateY(-50%);width:min(34vw,470px);aspect-ratio:1;pointer-events:none;opacity:0;transition:opacity .8s}
+.diag.on{opacity:1}
+.diag svg{width:100%;height:100%;overflow:visible}
+.diag *{vector-effect:non-scaling-stroke}
+.diag .t{font:600 9px var(--mono);letter-spacing:.14em;fill:var(--dim)}
+.diag .a{stroke:var(--g)}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:46px;max-width:880px;position:relative;direction:ltr}
+.tl:before{content:"";position:absolute;top:6px;left:0;right:0;height:1px;background:var(--line)}
+.tl .ln{position:absolute;top:6px;left:0;height:1px;background:var(--g);box-shadow:0 0 10px var(--g);width:0;transition:width .8s}
+.st{position:relative;padding-top:30px;padding-inline-end:22px;opacity:.28;transition:.5s}
+[dir=rtl] .st{text-align:right}
+.st:before{content:"";position:absolute;top:1px;left:0;width:11px;height:11px;background:var(--bg);border:1px solid var(--dim);transition:.4s}
+.st.on{opacity:1}.st.on:before{background:var(--g);border-color:var(--g);box-shadow:0 0 14px var(--g)}
+.st .n{font:600 10px var(--mono);letter-spacing:.2em;color:var(--g)}
+.st h3{font-size:clamp(18px,2vw,26px);margin:8px 0;letter-spacing:-.02em}
+.st p{color:#9aa7a2;font-size:14px;line-height:1.55}
+.big3{display:grid;gap:6px;margin-top:6px}
+.big3 em{font-style:normal}.big3 div{font-size:clamp(24px,min(4.4vw,8vh),60px);font-weight:800;letter-spacing:-.035em;line-height:1.05;color:#33403b;transition:color .5s}
+.big3 div.on{color:var(--ink)}
+.big3 div.on em{color:var(--g);font-style:normal}
+.mode{margin-top:min(26px,3vh);display:flex;gap:18px;align-items:baseline;font:600 11px var(--mono);letter-spacing:.16em;color:var(--dim);text-transform:uppercase;flex-wrap:wrap}
+.mode b{font:800 clamp(22px,3vw,38px) var(--mono);color:var(--g);letter-spacing:.02em;text-shadow:0 0 22px rgba(57,255,136,.45)}
+.s-contact .pin{position:relative;height:auto;min-height:100vh;align-items:flex-start;padding-top:140px;padding-bottom:70px;flex-direction:column;gap:46px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);width:100%;max-width:1120px}
+.soc{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;transition:.25s}
+.soc:first-of-type{border-top:1px solid var(--line)}
+.soc span{font:700 17px var(--sans)}
+.soc small{display:block;font:600 10px var(--mono);letter-spacing:.14em;color:var(--dim);margin-top:5px;text-transform:uppercase;direction:ltr}
+.soc em{font:normal 600 18px var(--mono);color:var(--g);transition:transform .25s}
+.soc:hover{padding-inline-start:12px;background:linear-gradient(90deg,rgba(57,255,136,.07),transparent)}
+.soc:hover em{transform:translateX(4px)}
+form{display:grid;gap:14px;background:rgba(8,12,12,.72);border:1px solid var(--line);padding:clamp(18px,2.4vw,30px);backdrop-filter:blur(10px)}
+form h3{font:600 11px var(--mono);letter-spacing:.2em;color:var(--g);text-transform:uppercase}
+form p.h{font-size:13px;color:var(--dim)}
+input,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:500 15px var(--sans);padding:11px 0;outline:none;transition:border-color .2s}
+input:focus,textarea:focus{border-color:var(--g)}
+textarea{min-height:96px;resize:vertical}
+::placeholder{color:#5a6763}
+form button{justify-self:start;background:var(--g);color:#031008;border:0;padding:13px 22px;font:800 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+form button:hover{box-shadow:0 0 22px rgba(57,255,136,.55)}
+#stt{font:600 11px var(--mono);color:var(--g);min-height:14px}
+footer{position:relative;z-index:5;padding:24px clamp(18px,6vw,92px) 34px;border-top:1px solid var(--line);font:600 10px var(--mono);letter-spacing:.16em;color:var(--dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;text-transform:uppercase;background:#05070aee}
+[dir=rtl] .hud{right:auto;left:clamp(12px,2vw,28px);align-items:flex-start}[dir=rtl] .hud .lab{text-align:left}[dir=rtl] h1{font-size:clamp(34px,min(6vw,11vh),90px)}[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] .big3 div{letter-spacing:0;line-height:1.2;text-transform:none}
+[dir=rtl] .kick,[dir=rtl] .hero-meta,[dir=rtl] .it .n,[dir=rtl] .mode,[dir=rtl] .st .n,[dir=rtl] nav{letter-spacing:.02em}
+@media(max-width:860px){
+ nav{gap:10px;padding:14px 14px}nav .logo{font-size:13px}nav .links{display:none}nav .cta{margin-inline-start:auto;padding:8px 10px}nav button{padding:7px 9px}
+ .hud{display:none}
+ .diag{display:none}
+ .pin{padding-top:84px;align-items:flex-start;padding-top:15vh}
+ .cgrid{grid-template-columns:1fr}
+ .tl{grid-template-columns:1fr;gap:6px}.tl:before,.tl .ln{display:none}
+ .st{padding-top:0;padding-inline-start:26px}.st:before{top:5px}
+ .s-journey .pin{padding-top:15vh}
+ h1{-webkit-text-stroke:0}
+ .scene .col{background:linear-gradient(90deg,rgba(5,7,10,.55),transparent);}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="vig"></div><div class="grain"></div>
+
+<nav>
+ <a class="logo" href="#home"><i></i>YOUSSEF RADY</a>
+ <div class="links">
+  <a href="#about" data-ar="نبذة عني">About</a><a href="#lab" data-ar="المشاريع">Projects</a><a href="#skills" data-ar="المهارات">Skills</a><a href="#journey" data-ar="رحلتي">Journey</a>
+ </div>
+ <button id="lang" type="button" aria-label="Switch language">AR</button>
+ <a class="cta" href="#contact" data-ar="تواصل معي">Contact</a>
+</nav>
+
+<div class="hud" aria-hidden="true"><div class="lab" id="hudlab">01 / 07</div><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+
+<main>
+<section class="scene s-hero" id="home" data-shape="0" data-label="INTRO">
+ <div class="pin">
+  <div class="col">
+   <div class="kick fade on" data-ar="مطوّر برمجيات تحت التعلّم">Software developer in training</div>
+   <h1 class="fade on"><span data-ar="أفكارك تستحق">Your ideas deserve</span> <span class="o" data-ar="أن تصبح">to become</span> <span class="g" data-ar="واقعًا.">real.</span></h1>
+   <p class="lead fade on" data-ar="أنا يوسف راضي. أحب تحويل الأفكار إلى تجارب رقمية واضحة وممتعة، وأبني مشاريع تجمع بين التفكير المنطقي والتصميم المميز والتفاعل السلس.">I'm Youssef Rady. I love turning ideas into clear, fun digital experiences, and I build projects that mix logical thinking, standout design and smooth interaction.</p>
+   <div class="hero-meta fade on"><span data-ar="سنة أولى حاسبات وذكاء اصطناعي">First year, Computers and AI</span><span data-ar="جامعة بني سويف">Beni Suef University</span></div>
+  </div>
+  <div class="scroll" data-ar="مرّر للأسفل">SCROLL</div>
+ </div>
+</section>
+
+<section class="scene s-about" id="about" data-shape="1" data-label="ABOUT">
+ <div class="pin">
+  <div class="col">
+   <div class="kick" data-ar="01 — نبذة عني">01 — About</div>
+   <h2 data-ar="مش مجرد كود. دي طريقة تفكير.">Not just code. A way of thinking.</h2>
+   <p class="lead" data-ar="بالنسبة لي، البرمجة مساحة للتجربة وحل المشكلات وبناء أشياء مفيدة، مش مجرد كتابة أوامر على الشاشة.">To me, programming is a space to experiment, solve problems and build useful things, not just typing commands on a screen.</p>
+   <div class="items">
+    <div class="it" data-at="0.28"><div class="n">A_01</div><h3 data-ar="تفكير منطقي">Logical thinking</h3><p data-ar="تقسيم المشكلة إلى خطوات صغيرة، وفهم السبب وراء كل سطر، ثم اختبار الحل وتحسينه باستمرار.">Break a problem into small steps, understand the reason behind every line, then test the solution and keep improving it.</p><div class="bar"><i></i></div></div>
+    <div class="it" data-at="0.55"><div class="n">A_02</div><h3 data-ar="اهتمام بالتجربة">Care for the experience</h3><p data-ar="أحب الواجهات التي تبدو جميلة وتعمل بسلاسة، مع الاهتمام بسرعة الاستخدام ووضوح المحتوى على الموبايل والكمبيوتر.">I like interfaces that look good and run smoothly, with attention to speed and clear content on both mobile and desktop.</p><div class="bar"><i></i></div></div>
+   </div>
+  </div>
+  <div class="diag" data-from="0.05">
+   <svg viewBox="0 0 400 400" fill="none" stroke="rgba(238,242,240,.35)" stroke-width="1">
+    <circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="140" stroke-dasharray="3 6"/><circle cx="200" cy="200" r="80"/><circle class="a" cx="200" cy="200" r="4" fill="#39ff88"/>
+    <path d="M200 0V400M0 200H400" stroke-dasharray="2 8"/><path class="a" d="M200 200L330 90"/><circle class="a" cx="330" cy="90" r="5"/>
+    <text class="t" x="338" y="84" fill="none" stroke="none">LOGIC</text><text class="t" x="20" y="392" stroke="none">EXPERIMENT / SOLVE / BUILD</text>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="scene s-lab" id="lab" data-shape="2" data-label="PROJECTS">
+ <div class="pin">
+  <div class="col">
+   <div class="kick" data-ar="02 — المختبر">02 — The lab</div>
+   <h2 data-ar="أفكار تحت التجربة.">Ideas under testing.</h2>
+   <p class="lead" data-ar="نماذج وأفكار لمشاريع قيد التطوير، وكل مشروع جديد ينضاف هنا.">Prototypes and ideas for projects in progress. Every new project gets added here.</p>
+   <div class="items">
+    <div class="it" data-at="0.2"><div class="n">PROJECT_001</div><h3 data-ar="تحدي الأسئلة">Quiz Challenge</h3><p data-ar="لعبة معلومات تفاعلية بأسئلة متعددة المستويات ونظام نقاط وتجربة تشجع اللاعب على الاستمرار.">An interactive trivia game with multi-level questions, a points system and an experience that keeps the player going.</p><div class="bar"><i></i></div></div>
+    <div class="it" data-at="0.45"><div class="n">PROJECT_002</div><h3 data-ar="مساحة المطور">Developer Space</h3><p data-ar="موقع شخصي يعرض المهارات والمشاريع وأسلوب العمل، مع تصميم متجاوب وحركات دقيقة.">A personal site showing skills, projects and way of working, with a responsive design and fine animations.</p><div class="bar"><i></i></div></div>
+    <div class="it" data-at="0.7"><div class="n">PROJECT_003</div><h3 data-ar="مختبر التعلّم">Learning Lab</h3><p data-ar="فكرة منصة تعليمية مصغرة لترتيب الدروس والتجارب، ومساعدة المستخدم على التعلّم خطوة بخطوة.">An idea for a small learning platform that organizes lessons and experiments and helps users learn step by step.</p><div class="bar"><i></i></div></div>
+   </div>
+  </div>
+  <div class="diag" data-from="0.05" id="labdiag">
+   <svg viewBox="0 0 400 400" fill="none" stroke="rgba(238,242,240,.35)" stroke-width="1">
+    <rect x="40" y="40" width="320" height="320"/><rect x="40" y="40" width="320" height="40"/>
+    <g id="lbs"><rect x="70" y="120" width="260" height="60"/><rect x="70" y="200" width="260" height="60"/><rect x="70" y="280" width="260" height="60"/></g>
+    <rect id="lbhi" class="a" x="70" y="120" width="260" height="60" style="transition:y .6s cubic-bezier(.2,.7,.2,1)" />
+    <text class="t" x="52" y="65" stroke="none">LAB / PROJECTS</text>
+    <text class="t" x="82" y="154" stroke="none">001 QUIZ</text><text class="t" x="82" y="234" stroke="none">002 SPACE</text><text class="t" x="82" y="314" stroke="none">003 LEARN</text>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="scene s-skills" id="skills" data-shape="3" data-label="SKILLS">
+ <div class="pin">
+  <div class="col">
+   <div class="kick" data-ar="03 — الأدوات">03 — Skill stack</div>
+   <h2 data-ar="الأدوات في رحلة التعلّم.">Tools on the learning path.</h2>
+   <p class="lead" data-ar="المهارات تتطور بالممارسة، والأدوات دي هي اللي بتعلمها وبشتغل بيها حاليًا.">Skills grow with practice. These are the tools I am learning and working with right now.</p>
+   <div class="items">
+    <div class="it" data-at="0.15"><div class="n">HTML</div><h3 data-ar="بناء هيكل صفحات الويب">Building the structure of web pages</h3><div class="bar"><i></i></div></div>
+    <div class="it" data-at="0.28"><div class="n">CSS</div><h3 data-ar="التصميم والتجاوب والحركة">Design, responsiveness and motion</h3><div class="bar"><i></i></div></div>
+    <div class="it" data-at="0.41"><div class="n">JAVASCRIPT</div><h3 data-ar="التفاعل ومنطق الواجهة">Interaction and interface logic</h3><div class="bar"><i></i></div></div>
+    <div class="it" data-at="0.54"><div class="n">CODE</div><h3 data-ar="أساسيات البرمجة وحل المشكلات">Programming basics and problem solving</h3><div class="bar"><i></i></div></div>
+    <div class="it" data-at="0.67"><div class="n">MIND</div><h3 data-ar="التفكير والتحليل">Thinking and analysis</h3><div class="bar"><i></i></div></div>
+    <div class="it" data-at="0.8"><div class="n">UX</div><h3 data-ar="وضوح وسهولة الاستخدام">Clarity and ease of use</h3><div class="bar"><i></i></div></div>
+   </div>
+   <div class="mode"><span data-ar="الوضع الحالي">Current mode</span><b>LEARN_BUILD</b><span data-ar="خطوة كل يوم">One step every day</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="scene s-journey" id="journey" data-shape="4" data-label="JOURNEY">
+ <div class="pin">
+  <div class="col" style="max-width:900px">
+   <div class="kick" data-ar="04 — الرحلة">04 — The journey</div>
+   <h2 data-ar="الخطة: تعلّم، ابنِ، كرّر.">The plan: learn, build, repeat.</h2>
+   <p class="lead" data-ar="رحلة عملية بسيطة تحوّل الاهتمام بالبرمجة إلى مهارة حقيقية ومشاريع يمكن عرضها.">A simple, practical path that turns an interest in programming into real skill and projects you can show.</p>
+   <div class="tl" id="tl"><div class="ln"></div>
+    <div class="st" data-at="0.12"><div class="n">STEP_01</div><h3 data-ar="ثبّت الأساسيات">Lock in the basics</h3><p data-ar="افهم المتغيرات والشروط والحلقات والدوال، وتمرّن على حل مسائل صغيرة بانتظام.">Understand variables, conditions, loops and functions, and practice solving small problems regularly.</p></div>
+    <div class="st" data-at="0.42"><div class="n">STEP_02</div><h3 data-ar="ابنِ مشاريع فعلية">Build real projects</h3><p data-ar="أنشئ مواقع وألعابًا صغيرة، واختبرها على أجهزة مختلفة، وسجّل ما تعلمته من كل تجربة.">Create small websites and games, test them on different devices, and note what you learned from each one.</p></div>
+    <div class="st" data-at="0.72"><div class="n">STEP_03</div><h3 data-ar="طوّر ملف أعمالك">Grow your portfolio</h3><p data-ar="وثّق كل مشروع بصور ووصف واضح ورابط تشغيل، واطلب ملاحظات لتحسين جودة الكود.">Document each project with images, a clear description and a live link, and ask for feedback to improve your code.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="scene s-pass" id="pass" data-shape="5" data-label="APPROACH">
+ <div class="pin">
+  <div class="col" style="max-width:900px">
+   <div class="kick" data-ar="05 — الأسلوب">05 — Approach</div>
+   <div class="big3">
+    <div data-at="0.12" data-ar="أحوّل <em>الأفكار</em> إلى نماذج">I turn <em>ideas</em> into prototypes</div>
+    <div data-at="0.4" data-ar="كل مشروع فرصة <em>للتطور</em>">Every project is a chance to <em>grow</em></div>
+    <div data-at="0.68" data-ar="<em>التجربة</em> قبل كل شيء"><em>Experience</em> comes first</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="scene s-contact" id="contact" data-shape="6" data-label="CONTACT">
+ <div class="pin">
+  <div class="col" style="max-width:900px">
+   <div class="kick" data-ar="06 — تواصل">06 — Contact</div>
+   <h2 data-ar="عندك فكرة؟ خلّينا نتكلم.">Got an idea? Let's talk.</h2>
+   <p class="lead" data-ar="للاستفسارات أو التعاون أو تبادل الأفكار، اختار وسيلة التواصل المناسبة أو اكتب رسالة من النموذج.">For questions, collaboration or swapping ideas, pick a way to reach me or write a message in the form.</p>
+  </div>
+  <div class="cgrid">
+   <div>
+    <a class="soc" href="https://wa.me/201101850134" target="_blank" rel="noopener noreferrer"><span><span data-ar="واتساب">WhatsApp</span><small data-ar="مراسلة مباشرة">Direct messages</small></span><em>↗</em></a>
+    <a class="soc" href="https://www.facebook.com/youssef.rady.377876?sfnsn=scwspwa&amp;mibextid=RUbZ1f" target="_blank" rel="noopener noreferrer"><span><span>Facebook</span><small data-ar="تابع صفحتي">Follow my page</small></span><em>↗</em></a>
+    <a class="soc" href="https://www.instagram.com/youssef_joo039/" target="_blank" rel="noopener noreferrer"><span><span>Instagram</span><small>@youssef_joo039</small></span><em>↗</em></a>
+    <a class="soc" href="https://www.tiktok.com/@eng_youssef.rady" target="_blank" rel="noopener noreferrer"><span><span>TikTok</span><small>@eng_youssef.rady</small></span><em>↗</em></a>
+   </div>
+   <form id="form" autocomplete="off">
+    <h3 data-ar="اكتب رسالتك">Write your message</h3>
+    <p class="h" data-ar="عند الإرسال هتفتح محادثة واتساب برسالة جاهزة.">On send, a WhatsApp chat opens with your message ready.</p>
+    <input id="fn" required placeholder="Your name" data-ph-ar="اسمك">
+    <input id="fe" type="email" placeholder="Your email (optional)" data-ph-ar="بريدك الإلكتروني (اختياري)">
+    <input id="fs" required placeholder="Subject" data-ph-ar="عنوان الرسالة">
+    <textarea id="fb" required placeholder="Write your message here..." data-ph-ar="اكتب رسالتك هنا..."></textarea>
+    <button type="submit" data-ar="إرسال عبر واتساب">Send via WhatsApp</button>
+    <div id="stt" role="status"></div>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+<footer><span data-ar="— صُنع بشغف وتجربة.">— Made with passion and experimentation.</span><span>© 2026 Youssef Rady</span></footer>
+
+<script>
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---------- language ---------- */
+var lang='en';
+$$('[data-ar]').forEach(function(e){e.dataset.en=e.innerHTML});
+$$('[data-ph-ar]').forEach(function(e){e.dataset.phEn=e.placeholder});
+function setLang(l){lang=l;var ar=l==='ar';
+ $$('[data-ar]').forEach(function(e){e.innerHTML=ar?e.dataset.ar:e.dataset.en});
+ $$('[data-ph-ar]').forEach(function(e){e.placeholder=ar?e.dataset.phAr:e.dataset.phEn});
+ document.documentElement.lang=l;document.documentElement.dir=ar?'rtl':'ltr';
+ $('#lang').textContent=ar?'EN':'AR';
+ document.title=ar?'يوسف راضي | مطوّر برمجيات تحت التعلّم':'Youssef Rady | Developer in training';
+ try{localStorage.setItem('yr_cine_lang',l)}catch(e){}}
+$('#lang').onclick=function(){setLang(lang==='en'?'ar':'en')};
+var sv=null;try{sv=localStorage.getItem('yr_cine_lang')}catch(e){}
+if(sv==='ar'||/[?&]lang=ar/.test(location.search))setLang('ar');
+/* ---------- contact form ---------- */
+$('#form').addEventListener('submit',function(ev){ev.preventDefault();
+ var n=$('#fn').value.trim(),s=$('#fs').value.trim(),b=$('#fb').value.trim(),e=$('#fe').value.trim();
+ var m=lang==='ar'?('السلام عليكم يوسف،\nأنا '+n+'\nالموضوع: '+s+'\n\n'+b+(e?'\n\nبريدي: '+e:'')):('Hi Youssef,\nI am '+n+'\nSubject: '+s+'\n\n'+b+(e?'\n\nMy email: '+e:''));
+ window.open('https://wa.me/201101850134?text='+encodeURIComponent(m),'_blank','noopener');
+ $('#stt').textContent=lang==='ar'?'تم تجهيز رسالتك وفتح واتساب.':'Your message is ready and WhatsApp is opening.';});
+/* ---------- 3D point field ---------- */
+var cv=$('#stage'),cx=cv.getContext('2d'),W,H,DPR=Math.min(devicePixelRatio||1,2);
+var N=window.innerWidth<700?190:460;
+function rs(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+rs();addEventListener('resize',rs);
+function rnd(a,b){return a+Math.random()*(b-a)}
+var shapes=[
+ function(i){var u=Math.random()*2-1,t=Math.random()*6.283,r=Math.sqrt(1-u*u);var k=rnd(.6,1.5);return[r*Math.cos(t)*k*1.5,u*k*1.1,r*Math.sin(t)*k*1.5]}, /* cloud */
+ function(i){var e=i%12,t=Math.random()*2-1,E=[[[-1,-1,-1],[1,-1,-1]],[[-1,1,-1],[1,1,-1]],[[-1,-1,1],[1,-1,1]],[[-1,1,1],[1,1,1]],[[-1,-1,-1],[-1,1,-1]],[[1,-1,-1],[1,1,-1]],[[-1,-1,1],[-1,1,1]],[[1,-1,1],[1,1,1]],[[-1,-1,-1],[-1,-1,1]],[[1,-1,-1],[1,-1,1]],[[-1,1,-1],[-1,1,1]],[[1,1,-1],[1,1,1]]][e];var f=(t+1)/2;return[0,1,2].map(function(a){return(E[0][a]+(E[1][a]-E[0][a])*f)*1.05})}, /* cube */
+ function(i){var u=Math.random()*6.283,v=Math.random()*6.283,R=1.15,r=.42;return[(R+r*Math.cos(v))*Math.cos(u),r*Math.sin(v)*1.2,(R+r*Math.cos(v))*Math.sin(u)]}, /* torus */
+ function(i){var g=Math.ceil(Math.sqrt(N)),x=i%g,z=Math.floor(i/g);return[(x/(g-1)-.5)*3.2,-.2+Math.sin(x*.7+z*.5)*.12,(z/(g-1)-.5)*3.2]}, /* grid */
+ function(i){var t=i/N*6.283*3,s=i%2?1:-1;return[Math.cos(t+(s>0?0:3.14))*.85,(i/N-.5)*3.2,Math.sin(t+(s>0?0:3.14))*.85]}, /* helix */
+ function(i){var A=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],ed=[];for(var a=0;a<6;a++)for(var b=a+1;b<6;b++)if(!(Math.abs(A[a][0]+A[b][0])+Math.abs(A[a][1]+A[b][1])+Math.abs(A[a][2]+A[b][2])===0))ed.push([A[a],A[b]]);var E=ed[i%ed.length],f=Math.random();return[0,1,2].map(function(k){return(E[0][k]+(E[1][k]-E[0][k])*f)*1.5})}, /* octahedron */
+ function(i){var u=Math.random()*2-1,t=Math.random()*6.283,r=Math.sqrt(1-u*u);return[r*Math.cos(t)*1.35,u*1.35,r*Math.sin(t)*1.35]} /* sphere */
+];
+var P=[];for(var i=0;i<N;i++)P.push({x:rnd(-3,3),y:rnd(-2,2),z:rnd(-3,3),t:[0,0,0],s:Math.random()});
+var cur=-1;
+function target(k){cur=k;for(var i=0;i<N;i++){P[i].t=shapes[k](i)}}
+target(0);
+var mx=0,my=0,smx=0,smy=0,sc=0;
+addEventListener('pointermove',function(e){mx=e.clientX/W-.5;my=e.clientY/H-.5});
+var time=0,spd=0;
+function frame(){
+ time+=reduce?.001:.0045;smx+=(mx-smx)*.04;smy+=(my-smy)*.04;
+ var k=cur===0?.035:.055;
+ var ry=time*1.2+smx*1.3+sc*.0006,rx=-.35+smy*.5+Math.sin(time*.8)*.12;
+ var cy=Math.cos(ry),sy=Math.sin(ry),cxr=Math.cos(rx),sxr=Math.sin(rx);
+ var ox=W<860?W*.5:W*.7,oy=H*(W<860?.72:.5),scale=Math.min(W,H)*(W<860?.3:.4);
+ cx.clearRect(0,0,W,H);
+ var pr=[];
+ for(var i=0;i<N;i++){var p=P[i];
+  var wob=cur===0?Math.sin(time*3+i)*.05:0;
+  p.x+=(p.t[0]+wob-p.x)*k;p.y+=(p.t[1]+wob-p.y)*k;p.z+=(p.t[2]-p.z)*k;
+  var x1=p.x*cy-p.z*sy,z1=p.x*sy+p.z*cy,y1=p.y*cxr-z1*sxr,z2=p.y*sxr+z1*cxr;
+  var f=3.4/(3.4+z2);pr.push([ox+x1*scale*f,oy+y1*scale*f,f,z2]);}
+ cx.lineWidth=1;
+ for(var a=0;a<N;a++){var A=pr[a];
+  for(var b=a+1;b<N;b++){var B=pr[b],dx=A[0]-B[0],dy=A[1]-B[1],d=dx*dx+dy*dy,lim=(cur===0?900:1100)*A[2]*A[2]*(scale/300)*(300/N)*1.2;
+   if(d<lim){var al=(1-d/lim)*.38*Math.min(A[2],1.2);cx.strokeStyle='rgba(120,255,175,'+al.toFixed(3)+')';cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(B[0],B[1]);cx.stroke()}}}
+ for(var i=0;i<N;i++){var q=pr[i];cx.fillStyle=i%23===0?'rgba(57,255,136,.95)':'rgba(238,242,240,'+(.25+.5*Math.min(q[2],1.3)/1.3).toFixed(2)+')';var r=(i%23===0?2.4:1.4)*q[2];cx.beginPath();cx.arc(q[0],q[1],r,0,6.283);cx.fill()}
+ requestAnimationFrame(frame)}
+frame();
+/* ---------- scroll scenes ---------- */
+var scenes=$$('.scene'),ticks=$$('.hud b'),hl=$('#hudlab');
+var labels=[];
+function clamp(v){return Math.max(0,Math.min(1,v))}
+function onScroll(){
+ var vh=innerHeight,mid=scrollY+vh*.5,best=0;
+ scenes.forEach(function(s,i){
+  var top=s.offsetTop,h=s.offsetHeight,span=Math.max(h-vh,1),p=clamp((scrollY-top)/span);
+  if(mid>=top&&mid<top+h)best=i;
+  var act=scrollY+vh>top&&scrollY<top+h;
+  if(!act)return;
+  $$('.it[data-at],.st[data-at],.big3 div[data-at]',s).forEach(function(e){e.classList.toggle('on',p>=parseFloat(e.dataset.at))});
+  $$('.diag',s).forEach(function(d){d.classList.toggle('on',p>=parseFloat(d.dataset.from)&&p<.97)});
+  if(s.id==='lab'){var idx=p>=.7?2:p>=.45?1:0,hi=$('#lbhi');if(hi)hi.setAttribute('y',120+idx*80)}
+  if(s.id==='journey'){var ln=$('#tl .ln');var n=$$('.st.on',s).length;if(ln)ln.style.width=(n===0?0:n===1?'17%':n===2?'50%':'100%')}
+ });
+ var sh=+scenes[best].dataset.shape;if(sh!==cur)target(sh);
+ sc=scrollY;
+ ticks.forEach(function(t,i){t.classList.toggle('on',i===best)});
+ hl.textContent=('0'+(best+1)).slice(-2)+' / 0'+scenes.length+'  '+scenes[best].dataset.label;
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+})();
+</script>
+</body>
+</html>
