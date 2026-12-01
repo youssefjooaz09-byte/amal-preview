@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://youssefjooaz09-byte.github.io/amal-preview/bas3/sitemap.xml
