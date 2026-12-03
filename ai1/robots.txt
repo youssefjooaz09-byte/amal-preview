@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://youssefjooaz09-byte.github.io/amal-preview/ai1/sitemap.xml
