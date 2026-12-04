@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c262" stop-opacity=".95"/><stop offset=".55" stop-color="#d79a2f" stop-opacity=".55"/><stop offset="1" stop-color="#7a5a1c" stop-opacity=".25"/></linearGradient>
+<radialGradient id="g" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#17402f"/><stop offset=".6" stop-color="#0a1f17"/><stop offset="1" stop-color="#040c09"/></radialGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a1e"/><stop offset="1" stop-color="#030806"/></linearGradient>
+<pattern id="lat" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M18 2l7 9 11 0-5 9 5 9-11 0-7 9-7-9-11 0 5-9-5-9 11 0z" fill="none" stroke="#06140e" stroke-width="2"/></pattern>
+<filter id="b"><feGaussianBlur stdDeviation="14"/></filter>
+<g id="arch"><path d="M0 330V120Q0 40 60 -30Q120 40 120 120V330Z"/></g>
+</defs>
+<rect width="1600" height="700" fill="url(#g)"/>
+<g stroke="#e6b450" stroke-opacity=".09" fill="none"><path d="M0 120H1600M0 40H1600"/></g>
+<g transform="translate(0,120)">
+<g id="row">
+<g transform="translate(110,0)"><use href="#arch" fill="url(#w)" filter="url(#b)" opacity=".5"/><use href="#arch" fill="url(#w)"/><use href="#arch" fill="url(#lat)"/><path d="M-14 332V120Q-14 30 60 -48Q134 30 134 120V332" fill="none" stroke="#c99a3c" stroke-width="5" stroke-opacity=".7"/></g>
+<g transform="translate(400,0)"><use href="#arch" fill="url(#w)" filter="url(#b)" opacity=".5"/><use href="#arch" fill="url(#w)"/><use href="#arch" fill="url(#lat)"/><path d="M-14 332V120Q-14 30 60 -48Q134 30 134 120V332" fill="none" stroke="#c99a3c" stroke-width="5" stroke-opacity=".7"/></g>
+<g transform="translate(690,0)"><use href="#arch" fill="url(#w)" filter="url(#b)" opacity=".5"/><use href="#arch" fill="url(#w)"/><use href="#arch" fill="url(#lat)"/><path d="M-14 332V120Q-14 30 60 -48Q134 30 134 120V332" fill="none" stroke="#c99a3c" stroke-width="5" stroke-opacity=".7"/></g>
+<g transform="translate(980,0)"><use href="#arch" fill="url(#w)" filter="url(#b)" opacity=".5"/><use href="#arch" fill="url(#w)"/><use href="#arch" fill="url(#lat)"/><path d="M-14 332V120Q-14 30 60 -48Q134 30 134 120V332" fill="none" stroke="#c99a3c" stroke-width="5" stroke-opacity=".7"/></g>
+<g transform="translate(1270,0)"><use href="#arch" fill="url(#w)" filter="url(#b)" opacity=".5"/><use href="#arch" fill="url(#w)"/><use href="#arch" fill="url(#lat)"/><path d="M-14 332V120Q-14 30 60 -48Q134 30 134 120V332" fill="none" stroke="#c99a3c" stroke-width="5" stroke-opacity=".7"/></g>
+</g></g>
+<rect y="450" width="1600" height="250" fill="url(#fl)"/>
+<g opacity=".28" transform="translate(0,900) scale(1,-1)"><use href="#row" transform="translate(0,-120)"/></g>
+<rect y="450" width="1600" height="250" fill="url(#fl)" opacity=".8"/>
+<path d="M0 450H1600" stroke="#c99a3c" stroke-opacity=".35"/>
+</svg>
