@@ -135,7 +135,7 @@ topicPage('fiqh','الفقه والعبادات','أبواب العبادات و
 ['النكاح والطلاق',[['bukhari',67,''],['bukhari',68,''],['muslim',16,''],['muslim',18,'']]],
 ['الأطعمة والأشربة واللباس',[['bukhari',70,''],['bukhari',74,''],['bukhari',77,''],['muslim',36,''],['muslim',37,'']]],
 ['الأدب والسلام',[['bukhari',78,''],['bukhari',79,''],['muslim',38,''],['muslim',39,''],['muslim',45,'']]],
-['الحدود والديات',[['bukhari',86,''],['bukhari',87,''],['muslim',28,''],['muslim',29,''],
+['الحدود والديات',[['bukhari',86,''],['bukhari',87,''],['muslim',28,''],['muslim',29,'']]],
 ['السلم والإجارة',[['bukhari',35,''],['bukhari',37,'']]],
 ['الشفعة والحوالة والكفالة',[['bukhari',36,''],['bukhari',38,''],['bukhari',39,'']]],
 ['الوكالة والشركة',[['bukhari',40,''],['bukhari',47,'']]],
@@ -154,7 +154,7 @@ topicPage('fiqh','الفقه والعبادات','أبواب العبادات و
 ['الدعوات والذكر',[['bukhari',80,''],['muslim',48,'']]],
 ['الرقاق والزهد',[['bukhari',81,''],['muslim',49,''],['muslim',55,'']]],
 ['الطب والمرضى',[['bukhari',75,''],['bukhari',76,'']]],
-['الذبائح والصيد والعقيقة',[['bukhari',71,''],['bukhari',72,''],['muslim',34,'']]]]]]);
+['الذبائح والصيد والعقيقة',[['bukhari',71,''],['bukhari',72,''],['muslim',34,'']]]]);
 /* library: index of the sources actually built into the site */
 Pages.library=async()=>{app.innerHTML=crumbs([['المكتبة']])+`<h2 class="sec">المكتبة</h2><div class="notice">فهرس بالمصادر الموجودة فعلًا في الموقع، مع مصدر البيانات لكل منها.</div>
  <div class="card" style="margin:10px 0"><h3>القرآن الكريم</h3><div class="muted">المصحف برواية حفص (Tanzil عبر api.alquran.cloud). <a href="quran.html">افتح</a></div></div>
