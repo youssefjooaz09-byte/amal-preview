@@ -1,0 +1,65 @@
+/* Gate 3D — overlay UI for «مَآب | حكاية رمضان» (Three.js gate).
+   No letter-spacing anywhere: it breaks Arabic joining. */
+#g3root{position:fixed;inset:0;z-index:9600;background:#071426;overflow:hidden;direction:rtl;
+  font-family:Tajawal,'IBM Plex Sans Arabic',Alexandria,system-ui,sans-serif;color:#F3EBDD;
+  -webkit-tap-highlight-color:transparent}
+#g3root canvas{display:block;width:100%;height:100%}
+#g3root .g3-scrim{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,20,38,.82) 0%,rgba(7,20,38,0) 22%,rgba(7,20,38,0) 52%,rgba(7,20,38,.86) 100%)}
+#g3root .g3-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;
+  gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top))}
+#g3root .g3-brand{font-size:.76rem;color:#AAB3C0;white-space:nowrap}
+#g3root .g3-ctrl{display:flex;gap:6px;align-items:center}
+#g3root .g3-ibtn{color:#F3EBDD!important;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid rgba(201,164,92,.42);background:rgba(10,23,39,.6);color:#F3EBDD;border-radius:12px;
+  font-family:inherit;font-size:.82rem;cursor:pointer;padding:0 12px;backdrop-filter:blur(6px)}
+#g3root .g3-ibtn[aria-pressed="true"]{background:rgba(201,164,92,.22);border-color:#C9A45C;color:#F3EBDD}
+#g3root .g3-ibtn:active{transform:scale(.96)}
+#g3root .g3-text{position:absolute;left:16px;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));text-align:center;
+  pointer-events:none;transition:opacity .55s ease,transform .55s ease;opacity:1}
+#g3root .g3-text.out{opacity:0;transform:translateY(8px)}
+#g3root .g3-text h2,#g3root .g3-text p,#g3root .g3-text .g3-logo{-webkit-text-fill-color:currentColor!important;background-image:none!important;color:inherit}
+#g3root .g3-text h2{color:#E2C07A!important;margin:0 0 8px;font-family:'Aref Ruqaa',Amiri,serif;font-size:clamp(1.35rem,5.6vw,2rem);
+  color:#E2C07A;line-height:1.55;font-weight:400;text-shadow:0 2px 18px rgba(7,20,38,.85)}
+#g3root .g3-text p{color:#F3EBDD!important;margin:0 auto;max-width:34ch;font-size:clamp(.9rem,3.6vw,1.02rem);line-height:1.95;color:#F3EBDD;text-shadow:0 2px 14px rgba(7,20,38,.9)}
+#g3root .g3-text.logo-mode{bottom:auto;top:50%;transform:translateY(-50%)}
+#g3root .g3-text.logo-mode.out{opacity:0;transform:translateY(calc(-50% + 10px))}
+#g3root .g3-text .g3-logo{width:100%!important;text-align:center!important;margin:0 auto!important;color:#E2C07A!important;font-family:'Aref Ruqaa',Amiri,serif;font-size:clamp(3rem,16vw,4.6rem);color:#C9A45C;
+  line-height:1.2;margin:0 0 6px;text-shadow:0 0 26px rgba(201,164,92,.35)}
+#g3root .g3-goals{position:absolute;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#g3root .g3-goals[hidden]{display:none}
+#g3root .g3-goal{color:#F3EBDD!important;border:1px solid rgba(201,164,92,.5);background:rgba(10,23,39,.72);color:#F3EBDD;
+  border-radius:999px;padding:11px 16px;font-family:inherit;font-size:.86rem;cursor:pointer;min-height:44px;
+  transition:background .3s ease,border-color .3s ease,color .3s ease}
+#g3root .g3-goal.on{background:linear-gradient(135deg,#C9A45C,#e7c87a);border-color:#e7c87a;color:#1b1405;font-weight:700}
+#g3root .g3-msg{position:absolute;left:16px;right:16px;bottom:calc(52px + env(safe-area-inset-bottom));text-align:center;
+  font-size:.82rem;color:#C9A45C;min-height:1.2em;transition:opacity .4s ease;opacity:0}
+#g3root .g3-msg.on{opacity:1}
+#g3root .g3-cta{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));
+  border:0;border-radius:999px;padding:15px 30px;font-family:inherit;font-size:1rem;font-weight:700;
+  background:linear-gradient(135deg,#C9A45C,#e7c87a);color:#1b1405;cursor:pointer;
+  box-shadow:0 14px 40px rgba(201,164,92,.38);opacity:0;pointer-events:none;transition:opacity .5s ease}
+#g3root .g3-cta.on{opacity:1;pointer-events:auto}
+#g3root .g3-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(243,235,221,.12)}
+#g3root .g3-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C9A45C,#e7c87a)}
+#g3root .g3-flash{position:absolute;inset:0;background:radial-gradient(52% 46% at 50% 52%,rgba(255,232,190,.82),rgba(255,232,190,0) 72%);
+  opacity:0;pointer-events:none;transition:opacity .7s ease}
+#g3root .g3-flash.on{opacity:1}
+#g3root .g3-end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;text-align:center;padding:24px;background:rgba(7,20,38,.55);backdrop-filter:blur(2px);opacity:0;pointer-events:none;
+  transition:opacity .6s ease}
+#g3root .g3-end.on{opacity:1;pointer-events:auto}
+#g3root .g3-end h3{font-family:'Aref Ruqaa',Amiri,serif;font-size:clamp(1.6rem,8vw,2.4rem);color:#C9A45C;margin:0;font-weight:400}
+#g3root .g3-end p{margin:0;color:#AAB3C0;font-size:.9rem;line-height:1.9;max-width:30ch}
+#g3root .g3-end button{border:0;border-radius:999px;padding:15px 30px;font-family:inherit;font-size:1rem;font-weight:700;
+  background:linear-gradient(135deg,#C9A45C,#e7c87a);color:#1b1405;cursor:pointer;box-shadow:0 14px 40px rgba(201,164,92,.38)}
+#g3root .g3-hint{position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));text-align:center;
+  font-size:.74rem;color:rgba(170,179,192,.75)}
+@media (max-width:420px){
+  #g3root .g3-goal{font-size:.8rem;padding:10px 13px}
+  #g3root .g3-text{bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){
+  #g3root .g3-text,#g3root .g3-cta,#g3root .g3-end,#g3root .g3-flash{transition-duration:.15s}
+}
