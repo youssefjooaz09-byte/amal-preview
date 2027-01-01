@@ -119,6 +119,14 @@ html.mo-busy body{background:#04090f!important}
 #rmmoment .mo-brand{margin-top:16px;font-size:.76rem;letter-spacing:0;color:rgba(231,200,122,.6)}
 @media(prefers-reduced-motion:reduce){#rmmoment .mo-dot,#rmmoment.lit .mo-flame{animation:none}#rmmoment .mo-greet,#rmmoment .mo-go{transition-duration:.01s}}
 @media(max-width:420px){#rmmoment .mo-lan{width:104px}#rmmoment .mo-greet{font-size:1.08rem}#rmmoment .mo-corner{width:42px;height:42px}#rmmoment .mo-go{padding:12px 38px}}
+#rmad{position:fixed;inset:0;z-index:8900;background:#04090f;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#rmad video{width:100%;height:100%;object-fit:contain;background:#04090f;display:block}
+#rmad .ad-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 14px 0;direction:rtl}
+#rmad button{font-family:Tajawal,Cairo,Alexandria,system-ui,sans-serif;border:1px solid rgba(231,200,122,.5);background:rgba(6,14,26,.62);color:#f3e3bd;border-radius:999px;padding:8px 16px;font-size:.86rem;cursor:pointer;backdrop-filter:blur(6px)}
+#rmad button:hover{background:rgba(201,162,75,.28)}
+#rmad .ad-tap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#rmad .ad-tap span{pointer-events:none;color:#f3e3bd;font-family:Tajawal,Cairo,sans-serif;font-size:.95rem;background:rgba(6,14,26,.55);border:1px solid rgba(231,200,122,.35);border-radius:999px;padding:10px 18px;opacity:.9}
+#rmad.playing .ad-tap{display:none}
 /* daily card */
 #app .rmh .rm-today{margin-top:0}
 #app .rmh .rm-today.fresh{animation:rmrise .7s ease both}
@@ -297,7 +305,8 @@ async function hub(){
  const dLeft=daysLeft(),hLeft=Math.floor(ms%864e5/36e5),mLeft=Math.floor(ms%36e5/6e4);
  root.innerHTML=`<div class="rm-bar">
    <button class="rm-btn gold" id="rmback">${mode()==='light'?'الوضع الليلي':'الوضع النهاري'}</button>
-   <button class="rm-btn" id="rmgate">إعادة مشاهدة المقدمة</button>
+   <button class="rm-btn" id="rmgate">إعادة مشاهدة الإعلان</button>
+   <button class="rm-btn" id="rmgate3d">المقدمة ثلاثية الأبعاد</button>
    <span style="font-size:.8rem;opacity:.75">${inMonth?('اليوم الرمضاني '+AR(d)):('باقي '+AR(dLeft)+' يوم على رمضان')}</span>
  </div>
  <section class="rm-hero"><div class="rm-stars"></div>
@@ -319,7 +328,8 @@ async function hub(){
  <div class="rm-secs">${SECS.map(x=>`<a class="rm-sec${x[4]?' soon':''}" href="${x[0]||'#'}" ${x[0]&&x[0][0]!=='#'?'':'data-soon="1"'}> <span class="ic">${x[3]}</span><span><b>${esc(x[1])}</b><em>${esc(x[2])}</em></span></a>`).join('')}</div>`;
  try{daily(root)}catch(e){}
  root.querySelector('#rmback').onclick=()=>{LSs('mode',mode()==='light'?'dark':'light');hub()};
- root.querySelector('#rmgate').onclick=()=>{if(window.GATE3D&&GATE3D.play({force:true}))return;gate(true)};
+ root.querySelector('#rmgate').onclick=()=>{playAd(null,true)};
+ const g3b=root.querySelector('#rmgate3d');if(g3b)g3b.onclick=()=>{try{if(window.GATE3D&&GATE3D.available()&&GATE3D.play({force:true}))return}catch(e){}openGate(true)};
  root.querySelectorAll('a[data-soon]').forEach(a=>{if(!a.getAttribute('href').startsWith('#')||a.getAttribute('href')==='#'){a.onclick=e=>{e.preventDefault();toast('هذا القسم في المرحلة القادمة')}}});
  // tasks
  const TASKS=['قراءة الورد القرآني','أذكار الصباح والمساء','صلاة التراويح','صدقة (ولو قليلة)','استغفار ١٠٠ مرة'];
@@ -580,12 +590,32 @@ function introSeen(){
  return !!SSg('gate',0);
 }
 function showMoment(){try{if(SSg('moment',0))return;moment()}catch(e){}}
-function queueMoment(played){
- if(SSg('moment',0))return;
- if(!played){showMoment();return}
- const t0=Date.now();
- const iv=setInterval(()=>{if(SSg('gate',0)||Date.now()-t0>75000){clearInterval(iv);showMoment()}},200);
+function queueMoment(played){showMoment()}
+const ADSRC='video/ramadan-announce.mp4';
+const adSeen=()=>{try{return !!localStorage.getItem('rmh_ad_seen')}catch(e){return false}};
+const adMark=()=>{try{localStorage.setItem('rmh_ad_seen','1')}catch(e){}};
+function playAd(after,force){
+ if(!force&&adSeen()){if(after)after();return false}
+ if(document.getElementById('rmad'))return true;
+ const el=document.createElement('div');el.id='rmad';
+ el.setAttribute('role','dialog');el.setAttribute('aria-label','إعلان رمضان');
+ el.innerHTML='<video id="rmadv" src="'+ADSRC+'" playsinline muted preload="auto" autoplay></video>'+
+  '<div class="ad-top"><button id="rmadsnd" type="button">الصوت</button><button id="rmadskip" type="button">تخطي</button></div>'+
+  '<div class="ad-tap"><span>اضغط لتشغيل الصوت</span></div>';
+ document.body.appendChild(el);
+ const v=el.querySelector('#rmadv'),bs=el.querySelector('#rmadsnd'),bk=el.querySelector('#rmadskip');
+ let done=false;
+ const finish=()=>{if(done)return;done=true;adMark();try{v.pause();v.removeAttribute('src');v.load()}catch(e){}el.remove();try{document.documentElement.classList.remove('mo-busy')}catch(e){};if(after)after()};
+ const setSnd=on=>{v.muted=!on;bs.textContent=on?'كتم الصوت':'الصوت';el.classList.toggle('playing',on)};
+ bs.onclick=()=>setSnd(v.muted);
+ el.querySelector('.ad-tap').style.pointerEvents='none';
+ bk.onclick=finish;
+ v.addEventListener('ended',finish);
+ v.addEventListener('click',()=>setSnd(v.muted));
+ const p=v.play();if(p&&p.catch)p.catch(()=>{});
+ return true;
 }
+function adStart(){return playAd(()=>queueMoment(false))}
 function openGate(force){
  try{if(window.GATE3D&&GATE3D.available()&&GATE3D.play({force:!!force}))return true}catch(e){}
  try{if(window.RMC&&RMC.play){RMC.play({force:!!force});return true}}catch(e){}
@@ -599,7 +629,7 @@ function boot(){
  if(page!=='zad')return;
  try{if(window.Pages)window.Pages.zad=hub}catch(e){}
  const ensure=()=>{try{document.querySelectorAll('.mb-page-head').forEach(n=>n.remove());if(!document.querySelector('#app .rmh'))hub()}catch(e){}};
- const run=()=>{route();let played=false;try{if(!introSeen())played=!!openGate()}catch(e){};queueMoment(played);[1400,2300,3200].forEach(t=>setTimeout(ensure,t))};
+ const run=()=>{route();try{adStart()}catch(e){queueMoment(false)};[1400,2300,3200].forEach(t=>setTimeout(ensure,t))};
  try{document.addEventListener('g3:closed',()=>SSs('gate',1))}catch(e){}
  try{const _prev=window.__rmcOnClose;window.__rmcOnClose=()=>{SSs('gate',1);try{if(typeof _prev==='function')_prev()}catch(e){}}}catch(e){}
  if(!window.__rmhHash){window.__rmhHash=1;addEventListener('hashchange',()=>{try{route()}catch(e){}})}
