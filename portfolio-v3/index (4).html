@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0908">
+<title>يوسف راضي — النور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;500;700&family=IBM+Plex+Sans+Arabic:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0908;--paper:#efe7d8;--mut:#9a9184;--gold:#d9a441;--line:rgba(239,231,216,.16)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--paper);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:300;line-height:1.9;overflow-x:hidden}
+html[lang=en] body{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.65;font-weight:300}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1080px,calc(100% - 44px));margin-inline:auto}
+.disp{font-family:Amiri,Georgia,serif;font-weight:700;line-height:1.15}
+html[lang=en] .disp{font-family:"Space Grotesk",sans-serif;font-weight:300;letter-spacing:-.02em;line-height:1.02}
+
+/* light layer */
+#light{position:fixed;inset:0;z-index:30;pointer-events:none;transition:opacity .4s;
+ background:radial-gradient(circle var(--r,340px) at var(--x,50%) var(--y,30%),rgba(10,9,8,0) 0%,rgba(10,9,8,.30) 42%,rgba(10,9,8,.80) 78%,rgba(10,9,8,.92) 100%)}
+#glow{position:fixed;inset:0;z-index:29;pointer-events:none;mix-blend-mode:screen;opacity:.5;
+ background:radial-gradient(circle 190px at var(--x,50%) var(--y,30%),rgba(217,164,65,.30),rgba(217,164,65,0) 70%)}
+body.nolight #light,body.nolight #glow{opacity:0}
+body.nolight{--r:200vmax}
+
+/* header */
+header{position:fixed;inset-inline:0;top:0;z-index:60;display:flex;justify-content:center;padding-top:16px}
+.bar{display:flex;align-items:center;gap:12px;background:rgba(20,17,14,.82);border:1px solid var(--line);border-radius:100px;padding:7px 9px 7px 16px;backdrop-filter:blur(10px)}
+.bar b{font-family:Amiri,serif;font-size:17px;font-weight:700;color:var(--gold)}
+.bar nav{display:none;gap:18px;font-size:13px;color:var(--mut)}
+.bar nav a:hover{color:var(--paper)}
+@media(min-width:780px){.bar nav{display:flex}}
+.tgl{border:1px solid var(--line);background:none;color:var(--paper);border-radius:100px;padding:4px 13px;font:400 12.5px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;white-space:nowrap}
+.tgl:hover{border-color:var(--gold);color:var(--gold)}
+
+main{position:relative;z-index:10}
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:130px 0 60px;text-align:center}
+.hero .tag{font-size:12px;letter-spacing:.32em;color:var(--gold);margin-bottom:26px;text-transform:uppercase}
+.hero h1{font-size:clamp(46px,12vw,150px);line-height:1.05;margin-bottom:22px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:560px;margin-inline:auto;color:#cfc6b6;font-size:clamp(14.5px,2vw,17px)}
+.hint{margin-top:44px;font-size:12px;color:var(--mut);letter-spacing:.06em;display:inline-flex;align-items:center;gap:9px}
+.hint i{width:16px;height:16px;border:1px solid var(--gold);border-radius:50%;display:inline-block;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(217,164,65,.10)}}
+.lamp{width:1px;height:64px;background:linear-gradient(var(--gold),transparent);margin:0 auto 18px}
+
+/* sections */
+section{padding:clamp(60px,10vw,120px) 0;border-top:1px solid var(--line)}
+.snum{font:400 11px "Space Grotesk",sans-serif;letter-spacing:.3em;color:var(--gold);margin-bottom:16px}
+h2{font-size:clamp(28px,6vw,62px);margin-bottom:20px}
+.lead{color:#c8bfb0;max-width:60ch;font-size:clamp(14.5px,1.9vw,16.5px)}
+.two{display:grid;gap:28px;margin-top:40px}
+@media(min-width:820px){.two{grid-template-columns:1fr 1fr;gap:46px}}
+.blk h3{font-size:17px;font-weight:500;margin-bottom:8px;color:var(--paper)}
+.blk p{color:#bdb4a5;font-size:14.5px}
+
+/* work */
+.wlist{margin-top:34px}
+.wl{display:flex;align-items:baseline;gap:14px;padding:17px 2px;border-bottom:1px solid var(--line);transition:.2s}
+.wl:hover{padding-inline:10px;background:rgba(217,164,65,.05)}
+.wl .i{font-size:11px;color:var(--gold);font-variant-numeric:tabular-nums}
+.wl .n{font-size:clamp(17px,3vw,22px);font-weight:400}
+.wl .d{color:var(--mut);font-size:13.5px;margin-inline-start:auto;text-align:end;max-width:46%;display:none}
+@media(min-width:700px){.wl .d{display:block}}
+.wl .a{color:var(--gold);font-size:13px}
+
+/* skills */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chips span{border:1px solid var(--line);border-radius:100px;padding:8px 18px;font-size:13.5px;color:#d7cec0;background:rgba(239,231,216,.03)}
+
+/* journey */
+.steps{margin-top:34px;display:grid;gap:26px}
+.stp{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.stp b{font-family:Amiri,serif;font-size:26px;color:var(--gold);line-height:1}
+.stp h3{font-size:16px;font-weight:500;margin-bottom:4px}
+.stp p{color:#bdb4a5;font-size:14.5px;max-width:62ch}
+
+/* contact */
+.contact{text-align:center;padding-block:clamp(70px,12vw,130px)}
+.contact h2{font-size:clamp(34px,9vw,92px)}
+.contact h2 span{color:var(--gold)}
+.clinks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:34px}
+.clinks a{border:1px solid var(--line);border-radius:100px;padding:10px 20px;font-size:13.5px;transition:.2s}
+.clinks a:hover{border-color:var(--gold);color:var(--gold)}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="glow" aria-hidden="true"></div>
+<div id="light" aria-hidden="true"></div>
+
+<header><div class="bar">
+ <b>يوسف</b>
+ <nav>
+  <a href="#about" data-ar="عني" data-en="About">عني</a>
+  <a href="#work" data-ar="شغلي" data-en="Work">شغلي</a>
+  <a href="#skills" data-ar="مهارات" data-en="Skills">مهارات</a>
+  <a href="#journey" data-ar="رحلتي" data-en="Journey">رحلتي</a>
+  <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+ </nav>
+ <button class="tgl" id="lightbtn" type="button" data-ar="النور" data-en="Light">النور</button>
+ <button class="tgl" id="langbtn" type="button">EN</button>
+</div></header>
+
+<main>
+<div class="hero wrap">
+ <div class="lamp" aria-hidden="true"></div>
+ <div class="tag" data-ar="يوسف راضي · مطوّر برمجيات" data-en="Youssef Rady · developer">يوسف راضي · مطوّر برمجيات</div>
+ <h1 class="disp"><span data-ar="الأفكار" data-en="Ideas">الأفكار</span><br><span data-ar="بتحتاج نور." data-en="need light.">بتحتاج نور.</span></h1>
+ <p data-ar="أنا يوسف راضي، طالب في كلية الحاسبات والذكاء الاصطناعي — جامعة بني سويف. بحوّل الأفكار لتجارب رقمية، وبابني مواقع وألعاب وتطبيقات منشورة فعلًا." data-en="I'm Youssef Rady, a student at the Faculty of Computers and Artificial Intelligence, Beni Suef University. I turn ideas into digital experiences, and I build sites, games and apps that are actually live.">أنا يوسف راضي، طالب في كلية الحاسبات والذكاء الاصطناعي — جامعة بني سويف. بحوّل الأفكار لتجارب رقمية، وبابني مواقع وألعاب وتطبيقات منشورة فعلًا.</p>
+ <div class="hint"><i></i><span data-ar="حرّك الماوس أو إصبعك — الصفحة بتنوّر تحت إيدك" data-en="Move your mouse or finger — the page lights up under it">حرّك الماوس أو إصبعك — الصفحة بتنوّر تحت إيدك</span></div>
+</div>
+
+<section id="about" class="wrap rv">
+ <div class="snum">01 — <span data-ar="عني" data-en="About">عني</span></div>
+ <h2 class="disp" data-ar="مش مجرد كود." data-en="Not just code.">مش مجرد كود.</h2>
+ <p class="lead" data-ar="البرمجة عندي مساحة للتجربة وحل المشكلات وبناء حاجة مفيدة، مش مجرد كتابة أوامر على الشاشة. بحب أفهم السبب وراء كل سطر قبل ما أكتبه، وأختبر الحل وأحسّنه باستمرار." data-en="To me programming is a space to experiment, solve problems and build something useful, not just typing commands on a screen. I like to understand the reason behind every line before writing it, then test and keep improving.">البرمجة عندي مساحة للتجربة وحل المشكلات وبناء حاجة مفيدة، مش مجرد كتابة أوامر على الشاشة. بحب أفهم السبب وراء كل سطر قبل ما أكتبه، وأختبر الحل وأحسّنه باستمرار.</p>
+ <div class="two">
+  <div class="blk"><h3 data-ar="تفكير منطقي" data-en="Logical thinking">تفكير منطقي</h3><p data-ar="تقسيم المشكلة إلى خطوات صغيرة، وفهم السبب وراء كل سطر، ثم اختبار الحل وتحسينه باستمرار." data-en="Breaking a problem into small steps, understanding the reason behind every line, then testing and improving.">تقسيم المشكلة إلى خطوات صغيرة، وفهم السبب وراء كل سطر، ثم اختبار الحل وتحسينه باستمرار.</p></div>
+  <div class="blk"><h3 data-ar="اهتمام بالتجربة" data-en="Care for the experience">اهتمام بالتجربة</h3><p data-ar="واجهات تبدو جميلة وتعمل بسلاسة، بسرعة في الاستخدام ووضوح في المحتوى على الموبايل والكمبيوتر." data-en="Interfaces that look good and run smoothly: fast to use and clear on both mobile and desktop.">واجهات تبدو جميلة وتعمل بسلاسة، بسرعة في الاستخدام ووضوح في المحتوى على الموبايل والكمبيوتر.</p></div>
+ </div>
+</section>
+
+<section id="work" class="wrap rv">
+ <div class="snum">02 — <span data-ar="شغلي" data-en="Work">شغلي</span></div>
+ <h2 class="disp" data-ar="حاجات منشورة، تقدر تفتحها." data-en="Live things you can open.">حاجات منشورة، تقدر تفتحها.</h2>
+ <div class="wlist">
+  <a class="wl" href="https://youssefjooaz09-byte.github.io/amal-liakhirtak/" target="_blank" rel="noopener"><span class="i">01</span><span class="n">مآب</span><span class="d" data-ar="موسوعة إسلامية كاملة" data-en="A complete Islamic encyclopedia">موسوعة إسلامية كاملة</span><span class="a">↗</span></a>
+  <a class="wl" href="https://youssefjooaz09-byte.github.io/basair/" target="_blank" rel="noopener"><span class="i">02</span><span class="n"><span data-ar="تطبيق مآب" data-en="MA'AB App">تطبيق مآب</span></span><span class="d" data-ar="تطبيق أندرويد بـFlutter" data-en="Flutter Android app">تطبيق أندرويد بـFlutter</span><span class="a">↗</span></a>
+  <a class="wl" href="https://youssefjooaz09-byte.github.io/what-would-you-do-game/" target="_blank" rel="noopener"><span class="i">03</span><span class="n">WHAT WOULD YOU DO?</span><span class="d" data-ar="لعبة أسئلة عربي/إنجليزي" data-en="Bilingual quiz game">لعبة أسئلة عربي/إنجليزي</span><span class="a">↗</span></a>
+  <a class="wl" href="https://youssefjooaz09-byte.github.io/the-unknown-game/" target="_blank" rel="noopener"><span class="i">04</span><span class="n">THE UNKNOWN</span><span class="d" data-ar="لعبة تحديات عشوائية" data-en="Random-challenge game">لعبة تحديات عشوائية</span><span class="a">↗</span></a>
+  <a class="wl" href="https://youssefjooaz09-byte.github.io/athar/" target="_blank" rel="noopener"><span class="i">05</span><span class="n">أثر</span><span class="d" data-ar="تجربة ثلاثية الأبعاد بـThree.js" data-en="3D experiment with Three.js">تجربة ثلاثية الأبعاد بـThree.js</span><span class="a">↗</span></a>
+ </div>
+</section>
+
+<section id="skills" class="wrap rv">
+ <div class="snum">03 — <span data-ar="مهارات" data-en="Skills">مهارات</span></div>
+ <h2 class="disp" data-ar="الأدوات." data-en="The tools.">الأدوات.</h2>
+ <div class="chips">
+  <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span>
+  <span data-ar="حل المشكلات" data-en="Problem solving">حل المشكلات</span>
+  <span>UI / UX</span>
+  <span data-ar="تصميم متجاوب" data-en="Responsive design">تصميم متجاوب</span>
+  <span data-ar="Git" data-en="Git">Git</span>
+ </div>
+</section>
+
+<section id="journey" class="wrap rv">
+ <div class="snum">04 — <span data-ar="رحلتي" data-en="Journey">رحلتي</span></div>
+ <h2 class="disp" data-ar="اتعلّم، ابني، كرّر." data-en="Learn, build, repeat.">اتعلّم، ابني، كرّر.</h2>
+ <div class="steps">
+  <div class="stp"><b>١</b><div><h3 data-ar="ثبّت الأساسيات" data-en="Lock in the basics">ثبّت الأساسيات</h3><p data-ar="المتغيرات والشروط والحلقات والدوال، وتمرين يومي على مسائل صغيرة." data-en="Variables, conditions, loops and functions, with daily practice on small problems.">المتغيرات والشروط والحلقات والدوال، وتمرين يومي على مسائل صغيرة.</p></div></div>
+  <div class="stp"><b>٢</b><div><h3 data-ar="ابنِ مشاريع فعلية" data-en="Build real projects">ابنِ مشاريع فعلية</h3><p data-ar="مواقع وألعاب صغيرة، تجربتها على أجهزة مختلفة، وتسجيل اللي اتعلمته من كل واحدة." data-en="Small sites and games, tested on different devices, with a note of what each one taught me.">مواقع وألعاب صغيرة، تجربتها على أجهزة مختلفة، وتسجيل اللي اتعلمته من كل واحدة.</p></div></div>
+  <div class="stp"><b>٣</b><div><h3 data-ar="طوّر ملف الأعمال" data-en="Grow the portfolio">طوّر ملف الأعمال</h3><p data-ar="توثيق كل مشروع بصور ووصف واضح ورابط شغال، وطلب ملاحظات لتحسين الكود." data-en="Documenting each project with images, a clear description and a live link, and asking for feedback to improve the code.">توثيق كل مشروع بصور ووصف واضح ورابط شغال، وطلب ملاحظات لتحسين الكود.</p></div></div>
+ </div>
+</section>
+
+<section id="contact" class="wrap contact rv">
+ <div class="snum">05 — <span data-ar="تواصل" data-en="Contact">تواصل</span></div>
+ <h2 class="disp"><span data-ar="عندك فكرة؟" data-en="Got an idea?">عندك فكرة؟</span> <span data-ar="خلّينا نوّريها." data-en="Let's light it up.">خلّينا نوّريها.</span></h2>
+ <div class="clinks">
+  <a href="https://wa.me/201101850134" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="https://www.facebook.com/youssef.rady.377876" target="_blank" rel="noopener">Facebook</a>
+  <a href="https://www.instagram.com/youssef_joo039/" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://www.tiktok.com/@eng_youssef.rady" target="_blank" rel="noopener">TikTok</a>
+ </div>
+</section>
+
+<footer class="wrap">
+ <span>© <span id="yr">2027</span> <span data-ar="يوسف راضي" data-en="Youssef Rady">يوسف راضي</span></span>
+ <span data-ar="صُنع بشغف وتجربة." data-en="Made with passion and experimentation.">صُنع بشغف وتجربة.</span>
+</footer>
+</main>
+
+<script>
+(function(){
+ var root=document.documentElement;
+ var langbtn=document.getElementById('langbtn'), lightbtn=document.getElementById('lightbtn');
+ function apply(l){
+  root.lang=l; root.dir=(l==='ar')?'rtl':'ltr';
+  var els=document.querySelectorAll('[data-ar]');
+  for(var i=0;i<els.length;i++){var v=els[i].getAttribute('data-'+l); if(v!==null) els[i].textContent=v;}
+  langbtn.textContent=(l==='ar')?'EN':'عربي';
+  try{localStorage.setItem('yr_lang3',l);}catch(e){}
+ }
+ var saved=null; try{saved=localStorage.getItem('yr_lang3');}catch(e){}
+ langbtn.addEventListener('click',function(){apply(root.lang==='ar'?'en':'ar');});
+ apply(saved==='en'?'en':'ar');
+ document.getElementById('yr').textContent=new Date().getFullYear();
+
+ var body=document.body, reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function setLight(x,y,r){ body.style.setProperty('--x',x+'px'); body.style.setProperty('--y',y+'px'); if(r) body.style.setProperty('--r',r+'px'); }
+ setLight(window.innerWidth/2, window.innerHeight*0.34, Math.min(460,window.innerWidth*0.85));
+ var moved=false;
+ function onMove(e){ var p=e.touches?e.touches[0]:e; if(!p) return; moved=true; setLight(p.clientX,p.clientY,Math.min(460,window.innerWidth*0.85)); }
+ window.addEventListener('pointermove',onMove,{passive:true});
+ window.addEventListener('touchmove',onMove,{passive:true});
+ window.addEventListener('scroll',function(){
+  if(moved) return;
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  var p=h>0?(window.scrollY/h):0;
+  setLight(window.innerWidth/2, (0.34+p*0.4)*window.innerHeight, Math.min(460,window.innerWidth*0.85));
+ },{passive:true});
+ lightbtn.addEventListener('click',function(){
+  body.classList.toggle('nolight');
+  lightbtn.setAttribute('aria-pressed', body.classList.contains('nolight')?'true':'false');
+ });
+
+ if(!reduce && 'IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
+  var rv=document.querySelectorAll('.rv'); for(var j=0;j<rv.length;j++) io.observe(rv[j]);
+ } else { var rv2=document.querySelectorAll('.rv'); for(var k=0;k<rv2.length;k++) rv2[k].classList.add('in'); }
+})();
+</script>
+</body>
+</html>
