@@ -43,6 +43,7 @@ Pages.home=async function(...a){const r=await _h.apply(this,a);try{
 const _h2=Pages.home;
 Pages.home=async function(...a){const r=await _h2.apply(this,a);try{
  const dash=app.querySelector('.dash');if(!dash||dash.dataset.tidy)return r;dash.dataset.tidy=1;
+ app.querySelectorAll('a.zhome').forEach(n=>n.remove());
  const main=dash.querySelector('.mainc'),side=dash.querySelector('.side');
  const q=s=>main.querySelector(s);
  const secs=q('#sections'),daily=q('#dly22'),all=q('.cs-all');
@@ -66,7 +67,7 @@ Pages.home=async function(...a){const r=await _h2.apply(this,a);try{
  const skip=c=>{const t=(c.textContent||'');
    if(c.matches&&c.matches('a.zhome'))return true;
    if(c.matches&&c.matches('section.mb-sec')&&/المكتبة والمحتوى/.test(t))return true;
-   if(c.classList&&c.classList.contains('sidec')&&(/المفضلة/.test(t)||/حديث اليوم/.test(t)))return true;
+   if(c.classList&&c.classList.contains('sidec')&&(/المفضلة/.test(t)||/حديث اليوم/.test(t)||/الوصول السريع/.test(t)))return true;
    return false};
  [...main.children].forEach(c=>{if(c===secs||c===daily||c===all||c.tagName==='STYLE')return;if(!skip(c))rest.push(c)});
  [...side.children].forEach(c=>{if(!skip(c))rest.push(c)});
