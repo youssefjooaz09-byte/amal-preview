@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfaf8">
+<title>يوسف رادي — Youssef Rady</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fbfaf8;--ink:#16140f;--mut:#6f6a62;--line:#e3ded5;--accent:#a8551a;--soft:#f3f0ea}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif;font-weight:300;line-height:1.85;-webkit-font-smoothing:antialiased}
+html[lang=en] body{font-family:Inter,system-ui,sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+html[lang=ar] .serif{font-family:"IBM Plex Sans Arabic",serif;font-weight:500;line-height:1.25;letter-spacing:0}
+.wrap{width:min(760px,calc(100% - 44px));margin-inline:auto}
+img{display:block;max-width:100%}
+
+/* top bar */
+.top{position:fixed;inset-inline:0;top:0;z-index:40;background:rgba(251,250,248,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;justify-content:space-between;height:58px;width:min(1080px,calc(100% - 36px));margin-inline:auto;gap:14px}
+.brand{font-size:15px;font-weight:500;letter-spacing:.01em}
+.brand span{color:var(--mut);font-weight:300}
+.topnav{display:none;gap:22px;font-size:13.5px;color:var(--mut);font-weight:400}
+.topnav a:hover{color:var(--ink)}
+@media(min-width:820px){.topnav{display:flex}}
+.lbtn{border:1px solid var(--line);background:#fff;border-radius:100px;padding:4px 13px;font:400 12.5px "IBM Plex Sans Arabic",Inter,sans-serif;color:var(--mut);cursor:pointer}
+.lbtn:hover{border-color:var(--ink);color:var(--ink)}
+
+main{padding-top:58px}
+/* hero */
+.hero{padding:clamp(56px,10vw,110px) 0 clamp(48px,8vw,86px);border-bottom:1px solid var(--line)}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);letter-spacing:.02em;margin-bottom:26px}
+.avail i{width:6px;height:6px;border-radius:50%;background:#2e9e5b;box-shadow:0 0 0 3px rgba(46,158,91,.14)}
+.hero h1{font-size:clamp(34px,7.6vw,64px);margin-bottom:22px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+html[lang=ar] .hero h1 em{font-style:normal}
+.hero p{color:#4a463f;font-size:clamp(15px,2vw,17px);max-width:58ch}
+.hero p + p{margin-top:14px}
+.meta{display:flex;flex-wrap:wrap;gap:26px;margin-top:34px;font-size:13px;color:var(--mut)}
+.meta b{display:block;color:var(--ink);font-weight:500;font-size:13.5px}
+
+section{padding:clamp(44px,7vw,76px) 0;border-bottom:1px solid var(--line)}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:30px}
+.sechead .num{font-size:11.5px;letter-spacing:.18em;color:var(--accent);font-weight:500}
+.sechead h2{font-size:clamp(22px,3.6vw,30px);font-weight:500}
+html[lang=en] .sechead h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(24px,4vw,34px)}
+
+/* work list */
+.worklist{border-top:1px solid var(--line)}
+.witem{display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:baseline;padding:20px 2px;border-bottom:1px solid var(--line);transition:.18s}
+.witem:hover{background:var(--soft);padding-inline:12px}
+.witem .t{font-size:17px;font-weight:500}
+.witem .t small{display:block;font-size:13.5px;color:var(--mut);font-weight:300;margin-top:3px;line-height:1.7}
+.witem .y{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.witem .arw{color:var(--accent);font-size:14px;transition:.18s}
+.witem:hover .arw{transform:translate(2px,-2px)}
+
+/* about blocks */
+.blocks{display:grid;gap:26px}
+@media(min-width:760px){.blocks{grid-template-columns:1fr 1fr;gap:34px}}
+.blk h3{font-size:15px;font-weight:500;margin-bottom:8px}
+.blk p{color:#4a463f;font-size:14.5px}
+.quote{margin-top:34px;padding:22px 24px;background:var(--soft);border-radius:10px;color:#3a3630;font-size:15px}
+.quote em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:17px}
+html[lang=ar] .quote em{font-family:"IBM Plex Sans Arabic",sans-serif;font-style:normal;font-weight:500}
+
+/* skills */
+.skills{display:grid;gap:0}
+.sk{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
+.sk:first-child{border-top:1px solid var(--line)}
+.sk b{font-weight:500}
+.sk span{color:var(--mut);font-weight:300}
+
+/* journey */
+.jrn{display:grid;gap:22px}
+.jstep{display:grid;grid-template-columns:auto 1fr;gap:16px}
+.jstep .d{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:11.5px;color:var(--accent);font-weight:500;background:#fff;margin-top:3px}
+.jstep h3{font-size:15px;font-weight:500;margin-bottom:4px}
+.jstep p{color:#4a463f;font-size:14.5px}
+
+/* contact */
+.contact{padding-block:clamp(50px,8vw,84px)}
+.contact h2{font-size:clamp(26px,4.4vw,38px);margin-bottom:14px}
+.contact p{color:var(--mut);font-size:14.5px;max-width:52ch}
+.clinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.clinks a{border:1px solid var(--line);border-radius:100px;padding:9px 18px;font-size:13.5px;background:#fff;transition:.18s}
+.clinks a:hover{border-color:var(--ink);transform:translateY(-1px)}
+footer{padding:26px 0 40px;color:var(--mut);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="topin">
+ <a class="brand" href="#top">Youssef Rady <span data-ar="— مطوّر برمجيات" data-en="— developer">— مطوّر برمجيات</span></a>
+ <nav class="topnav">
+  <a href="#about" data-ar="نبذة" data-en="About">نبذة</a>
+  <a href="#work" data-ar="أعمال" data-en="Work">أعمال</a>
+  <a href="#skills" data-ar="مهارات" data-en="Skills">مهارات</a>
+  <a href="#journey" data-ar="الرحلة" data-en="Journey">الرحلة</a>
+  <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+ </nav>
+ <button class="lbtn" id="langbtn" type="button">EN</button>
+</div></div>
+
+<main id="top">
+<div class="hero wrap">
+ <div class="avail"><i></i><span data-ar="متاح لمشروع جديد" data-en="Available for a new project">متاح لمشروع جديد</span></div>
+ <h1 class="serif"><span data-ar="أهلًا، أنا يوسف راضي." data-en="Hi, I'm Youssef Rady.">أهلًا، أنا يوسف راضي.</span><br><em data-ar="بابني تجارب ويب بتفرق." data-en="I build web experiences that matter.">بابني تجارب ويب بتفرق.</em></h1>
+ <p data-ar="طالب في الفرقة الأولى بكلية الحاسبات والذكاء الاصطناعي — جامعة بني سويف، ومهتم بتطوير البرمجيات وواجهات الاستخدام." data-en="First-year student at the Faculty of Computers and Artificial Intelligence, Beni Suef University, focused on software development and interface design.">طالب في الفرقة الأولى بكلية الحاسبات والذكاء الاصطناعي — جامعة بني سويف، ومهتم بتطوير البرمجيات وواجهات الاستخدام.</p>
+ <p data-ar="بشتغل على مشاريع حقيقية منشورة: موقع إسلامي كامل، تطبيق أندرويد، وألعاب ويب — وأتعلّم كل يوم حاجة جديدة." data-en="I work on real, published projects: a full Islamic website, an Android app and web games — and I learn something new every day.">بشتغل على مشاريع حقيقية منشورة: موقع إسلامي كامل، تطبيق أندرويد، وألعاب ويب — وأتعلّم كل يوم حاجة جديدة.</p>
+ <div class="meta">
+  <div><b data-ar="المكان" data-en="Based in">المكان</b><span data-ar="بني سويف، مصر" data-en="Beni Suef, Egypt">بني سويف، مصر</span></div>
+  <div><b data-ar="التركيز" data-en="Focus">التركيز</b><span data-ar="واجهات الويب وتجربة المستخدم" data-en="Web front-end and UX">واجهات الويب وتجربة المستخدم</span></div>
+  <div><b data-ar="اللغات" data-en="Languages">اللغات</b><span data-ar="عربي · إنجليزي" data-en="Arabic · English">عربي · إنجليزي</span></div>
+ </div>
+</div>
+
+<section id="about" class="wrap rv">
+ <div class="sechead"><span class="num">01</span><h2 data-ar="نبذة عني" data-en="About">نبذة عني</h2></div>
+ <div class="blocks">
+  <div class="blk">
+   <h3 data-ar="إزاي بفكر" data-en="How I think">إزاي بفكر</h3>
+   <p data-ar="أقسّم المشكلة إلى خطوات صغيرة، وأفهم السبب وراء كل سطر قبل ما أكتبه، وأختبر الحل وأحسّنه باستمرار. البرمجة عندي مساحة للتجربة وحل المشكلات، مش مجرد كتابة أوامر." data-en="I break a problem into small steps, understand the reason behind every line before I write it, then test and keep improving. To me programming is a space to experiment and solve problems, not just typing commands.">أقسّم المشكلة إلى خطوات صغيرة، وأفهم السبب وراء كل سطر قبل ما أكتبه، وأختبر الحل وأحسّنه باستمرار. البرمجة عندي مساحة للتجربة وحل المشكلات، مش مجرد كتابة أوامر.</p>
+  </div>
+  <div class="blk">
+   <h3 data-ar="إزاي بشتغل" data-en="How I work">إزاي بشتغل</h3>
+   <p data-ar="أحب الواجهات التي تبدو جميلة وتعمل بسلاسة: سرعة في الاستخدام، ووضوح في المحتوى على الموبايل والكمبيوتر، وتفاصيل صغيرة بتفرق في الإحساس." data-en="I like interfaces that look good and work smoothly: fast to use, clear on both mobile and desktop, with the small details that change how it feels.">أحب الواجهات التي تبدو جميلة وتعمل بسلاسة: سرعة في الاستخدام، ووضوح في المحتوى على الموبايل والكمبيوتر، وتفاصيل صغيرة بتفرق في الإحساس.</p>
+  </div>
+ </div>
+ <div class="quote"><em data-ar="«أفكارك تستحق أن تصبح واقعًا.»" data-en="“Your ideas deserve to become real.”">«أفكارك تستحق أن تصبح واقعًا.»</em></div>
+</section>
+
+<section id="work" class="wrap rv">
+ <div class="sechead"><span class="num">02</span><h2 data-ar="أعمال مختارة" data-en="Selected work">أعمال مختارة</h2></div>
+ <div class="worklist">
+  <a class="witem" href="https://youssefjooaz09-byte.github.io/amal-liakhirtak/" target="_blank" rel="noopener">
+   <div class="t">مآب<small data-ar="موسوعة إسلامية كاملة: القرآن والتفسير والحديث والأذكار ومواقيت الصلاة ومكتبة PDF." data-en="A complete Islamic encyclopedia: Quran, tafsir, hadith, azkar, prayer times and a PDF library.">موسوعة إسلامية كاملة: القرآن والتفسير والحديث والأذكار ومواقيت الصلاة ومكتبة PDF.</small></div>
+   <div class="y">2026 <span class="arw">↗</span></div>
+  </a>
+  <a class="witem" href="https://youssefjooaz09-byte.github.io/basair/" target="_blank" rel="noopener">
+   <div class="t"><span data-ar="تطبيق مآب" data-en="MA'AB App">تطبيق مآب</span><small data-ar="تطبيق أندرويد أصلي بـFlutter لنفس الموقع، بنفس الأقسام والمحتوى." data-en="A native Flutter Android app for the same site, with the same sections and content.">تطبيق أندرويد أصلي بـFlutter لنفس الموقع، بنفس الأقسام والمحتوى.</small></div>
+   <div class="y">2026 <span class="arw">↗</span></div>
+  </a>
+  <a class="witem" href="https://youssefjooaz09-byte.github.io/what-would-you-do-game/" target="_blank" rel="noopener">
+   <div class="t">WHAT WOULD YOU DO?<small data-ar="لعبة أسئلة عربي/إنجليزي بمستويات وXP وإنجازات." data-en="A bilingual quiz game with levels, XP and achievements.">لعبة أسئلة عربي/إنجليزي بمستويات وXP وإنجازات.</small></div>
+   <div class="y">2026 <span class="arw">↗</span></div>
+  </a>
+  <a class="witem" href="https://youssefjooaz09-byte.github.io/the-unknown-game/" target="_blank" rel="noopener">
+   <div class="t">THE UNKNOWN<small data-ar="لعبة تحديات عشوائية — كل جولة مختلفة." data-en="A game of random challenges where every round is different.">لعبة تحديات عشوائية — كل جولة مختلفة.</small></div>
+   <div class="y">2026 <span class="arw">↗</span></div>
+  </a>
+  <a class="witem" href="https://youssefjooaz09-byte.github.io/athar/" target="_blank" rel="noopener">
+   <div class="t">أثر<small data-ar="تجربة ويب ثلاثية الأبعاد بالعربي بـThree.js." data-en="An interactive 3D web experiment in Arabic built with Three.js.">تجربة ويب ثلاثية الأبعاد بالعربي بـThree.js.</small></div>
+   <div class="y">2026 <span class="arw">↗</span></div>
+  </a>
+ </div>
+</section>
+
+<section id="skills" class="wrap rv">
+ <div class="sechead"><span class="num">03</span><h2 data-ar="المهارات" data-en="Skills">المهارات</h2></div>
+ <div class="skills">
+  <div class="sk"><b>HTML</b><span data-ar="بناء هيكل الصفحات" data-en="Page structure">بناء هيكل الصفحات</span></div>
+  <div class="sk"><b>CSS</b><span data-ar="التصميم والتجاوب والحركة" data-en="Design, responsiveness, motion">التصميم والتجاوب والحركة</span></div>
+  <div class="sk"><b>JavaScript</b><span data-ar="التفاعل ومنطق الواجهة" data-en="Interaction and interface logic">التفاعل ومنطق الواجهة</span></div>
+  <div class="sk"><b>Python</b><span data-ar="أساسيات البرمجة وحل المشكلات" data-en="Programming basics and problem solving">أساسيات البرمجة وحل المشكلات</span></div>
+  <div class="sk"><b data-ar="حل المشكلات" data-en="Problem solving">حل المشكلات</b><span data-ar="التفكير والتحليل" data-en="Thinking and analysis">التفكير والتحليل</span></div>
+  <div class="sk"><b>UI / UX</b><span data-ar="وضوح وسهولة الاستخدام" data-en="Clarity and ease of use">وضوح وسهولة الاستخدام</span></div>
+ </div>
+</section>
+
+<section id="journey" class="wrap rv">
+ <div class="sechead"><span class="num">04</span><h2 data-ar="الرحلة" data-en="Journey">الرحلة</h2></div>
+ <div class="jrn">
+  <div class="jstep"><div class="d">01</div><div><h3 data-ar="ثبّت الأساسيات" data-en="Lock in the basics">ثبّت الأساسيات</h3><p data-ar="المتغيرات والشروط والحلقات والدوال، وتمرين يومي على مسائل صغيرة." data-en="Variables, conditions, loops and functions, with daily practice on small problems.">المتغيرات والشروط والحلقات والدوال، وتمرين يومي على مسائل صغيرة.</p></div></div>
+  <div class="jstep"><div class="d">02</div><div><h3 data-ar="ابنِ مشاريع فعلية" data-en="Build real projects">ابنِ مشاريع فعلية</h3><p data-ar="مواقع وألعاب صغيرة، تجربتها على أجهزة مختلفة، وتسجيل اللي اتعلمته من كل واحدة." data-en="Small sites and games, tested on different devices, with a note of what each one taught me.">مواقع وألعاب صغيرة، تجربتها على أجهزة مختلفة، وتسجيل اللي اتعلمته من كل واحدة.</p></div></div>
+  <div class="jstep"><div class="d">03</div><div><h3 data-ar="طوّر ملف الأعمال" data-en="Grow the portfolio">طوّر ملف الأعمال</h3><p data-ar="توثيق كل مشروع بصور ووصف واضح ورابط شغال، وطلب ملاحظات لتحسين الكود." data-en="Documenting each project with images, a clear description and a live link, and asking for feedback to improve the code.">توثيق كل مشروع بصور ووصف واضح ورابط شغال، وطلب ملاحظات لتحسين الكود.</p></div></div>
+ </div>
+</section>
+
+<section id="contact" class="wrap contact rv">
+ <div class="sechead"><span class="num">05</span><h2 data-ar="تواصل" data-en="Contact">تواصل</h2></div>
+ <h2 class="serif" data-ar="عندك فكرة أو سؤال؟ ابعتلي." data-en="Got an idea or a question? Write to me.">عندك فكرة أو سؤال؟ ابعتلي.</h2>
+ <p data-ar="مفتوح للتعاون في مشاريع صغيرة، أو أي حد محتاج مساعدة في HTML وCSS وJavaScript." data-en="Open to collaborating on small projects, or to anyone who needs a hand with HTML, CSS and JavaScript.">مفتوح للتعاون في مشاريع صغيرة، أو أي حد محتاج مساعدة في HTML وCSS وJavaScript.</p>
+ <div class="clinks">
+  <a href="https://wa.me/201101850134" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="https://www.facebook.com/youssef.rady.377876" target="_blank" rel="noopener">Facebook</a>
+  <a href="https://www.instagram.com/youssef_joo039/" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://www.tiktok.com/@eng_youssef.rady" target="_blank" rel="noopener">TikTok</a>
+ </div>
+</section>
+<footer class="wrap">
+ <span>© <span id="yr">2027</span> <span data-ar="يوسف راضي" data-en="Youssef Rady">يوسف راضي</span></span>
+ <span data-ar="آخر تحديث: يناير ٢٠٢٧" data-en="Last updated: January 2027">آخر تحديث: يناير ٢٠٢٧</span>
+</footer>
+</main>
+
+<script>
+(function(){
+ var root=document.documentElement, btn=document.getElementById('langbtn');
+ function apply(l){
+  root.lang=l; root.dir=(l==='ar')?'rtl':'ltr';
+  var els=document.querySelectorAll('[data-ar]');
+  for(var i=0;i<els.length;i++){var v=els[i].getAttribute('data-'+l); if(v!==null) els[i].textContent=v;}
+  btn.textContent=(l==='ar')?'EN':'عربي';
+  try{localStorage.setItem('yr_lang2',l);}catch(e){}
+ }
+ var saved=null; try{saved=localStorage.getItem('yr_lang2');}catch(e){}
+ btn.addEventListener('click',function(){apply(root.lang==='ar'?'en':'ar');});
+ apply(saved==='en'?'en':'ar');
+ document.getElementById('yr').textContent=new Date().getFullYear();
+ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reduce && 'IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+  var rv=document.querySelectorAll('.rv'); for(var j=0;j<rv.length;j++) io.observe(rv[j]);
+ } else { var rv2=document.querySelectorAll('.rv'); for(var k=0;k<rv2.length;k++) rv2[k].classList.add('in'); }
+})();
+</script>
+</body>
+</html>
